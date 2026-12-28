@@ -5,7 +5,8 @@
     "description": "Creamos páginas web modernas y sistemas a medida para llevar tu negocio al siguiente nivel."
   },
   "HeroButtons": {
-    "contact": "Contacta con nosotros",
+    "contact": "Escribinos por WhatsApp",
+    "whatsAppMessage": "Hola! Quiero hacer una consulta",
     "pricing": "Precios y Paquetes"
   },
   "OurProjects": {
@@ -31,8 +32,8 @@
   },
   "StatsBar": {
     "projects": "Proyectos lanzados",
-    "clients": "Empresas potenciadas",
-    "years": "Años en el mercado"
+    "clients": "Clientes potenciados",
+    "years": "{count, plural, one {Año} other {Años}} en el mercado"
   },
   "ContactUs": {
     "sectionTitle": "Contactanos",
@@ -66,12 +67,10 @@
   "PackageCard": {
     "selected": "seleccionado",
     "deliveryLabel": "Entrega:",
-    "maintenancePrefix": "Mant.",
     "customTagline": "Para proyectos sin límites — sistemas, IA, plataformas a medida.",
     "customDeliveryLabel": "Tiempo de entrega:",
     "customCta": "Consultar ahora"
   },
-  "MaintenanceCard": {},
   "MaintenanceGrid": {
     "heading": "Mantenimiento incluido"
   },
@@ -96,7 +95,7 @@
   },
   "ClientsPage": {
     "title": "Nuestros Clientes",
-    "subtitle": "Cada cliente es un problema resuelto. Conocé las empresas que confían en Pyrux.",
+    "subtitle": "Cada cliente es un problema resuelto. Conocé a quienes confían en Pyrux.",
     "backToHome": "Volver al inicio",
     "viewDetailsAria": "Ver detalles de {name}"
   },
@@ -107,6 +106,7 @@
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
     "emailAria": "Copiar email",
+    "downloadCv": "Descargar CV",
     "viewPhotoAria": "Ver foto de {name}",
     "toastSuccess": "Email copiado al portapapeles",
     "featured": "Destacado",
@@ -125,23 +125,27 @@
     "selectedPlan": "Plan seleccionado",
     "ctaWhatsApp": "Consultar por WhatsApp",
     "whatsAppMessage": "Hola! Me interesa el plan {name}",
-    "discountBadge": "30% OFF",
-    "discountText": "Lanzamiento — los primeros 5 clientes obtienen un 30% de descuento. ¡Cupos casi agotados!"
-  },
-  "NotFound": {
-    "code": "404",
-    "title": "Página no encontrada",
-    "message": "Lo sentimos, la página que buscás no existe o fue movida.",
-    "backToHome": "Volver al inicio"
+    "noUpfrontBadge": "Sin pago inicial",
+    "noUpfrontText": "Pagás una cuota fija por mes y podés darte de baja cuando quieras."
   },
   "Navigation": {
-    "backToHome": "Volver al inicio"
+    "backToHome": "Volver al inicio",
+    "backToTop": "Volver arriba"
   },
   "LanguageToggle": {
     "switchToEnglish": "Switch to English",
     "switchToSpanish": "Cambiar a español"
   },
+  "ThemeToggle": {
+    "switchToLight": "Cambiar a modo claro",
+    "switchToDark": "Cambiar a modo oscuro"
+  },
   "Modal": {
     "closeAria": "Cerrar modal"
+  },
+  "ImagePreview": {
+    "close": "Cerrar imagen",
+    "previous": "Imagen anterior",
+    "next": "Imagen siguiente"
   }
 }

@@ -7,11 +7,18 @@ import type { Locale } from "@/i18n/config";
 
 export const CONTACT_EMAIL = "pyrux@pyrux.com.ar";
 
+/** Único lugar donde está el número: lo usan todos los botones de WhatsApp. */
+const WHATSAPP_NUMBER = "5493518796886";
+
+export function whatsappUrl(message?: string): string {
+	return `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
+}
+
 export const contactItems: Record<Locale, ContactItem[]> = {
 	es: [
 		{
 			label: "LinkedIn",
-			sublabel: "Conecta con nosotros",
+			sublabel: "Conectá con nosotros",
 			icon: "LinkedIn",
 			href: "https://linkedin.com/company/pyrux",
 			hoverBorder: "var(--linkedin-color)",
@@ -20,7 +27,7 @@ export const contactItems: Record<Locale, ContactItem[]> = {
 		},
 		{
 			label: "Email",
-			sublabel: "Envíanos un mensaje",
+			sublabel: "Mandanos un mensaje",
 			icon: "Email",
 			action: "copy-email",
 			hoverBorder: "var(--gold-bright)",
@@ -29,16 +36,16 @@ export const contactItems: Record<Locale, ContactItem[]> = {
 		},
 		{
 			label: "WhatsApp",
-			sublabel: "Chatea con nosotros",
+			sublabel: "Chateá con nosotros",
 			icon: "WhatsApp",
-			href: "https://wa.me/5493416941225",
+			href: whatsappUrl(),
 			hoverBorder: "var(--whatsapp-color)",
 			hoverShadow: "var(--whatsapp-shadow)",
 			hoverIcon: "var(--whatsapp-color)",
 		},
 		{
 			label: "Instagram",
-			sublabel: "Síguenos en Instagram",
+			sublabel: "Seguinos en Instagram",
 			icon: "Instagram",
 			href: "https://www.instagram.com/pyrux_labs",
 			hoverBorder: "var(--instagram-color)",
@@ -69,7 +76,7 @@ export const contactItems: Record<Locale, ContactItem[]> = {
 			label: "WhatsApp",
 			sublabel: "Chat with us",
 			icon: "WhatsApp",
-			href: "https://wa.me/5493416941225",
+			href: whatsappUrl(),
 			hoverBorder: "var(--whatsapp-color)",
 			hoverShadow: "var(--whatsapp-shadow)",
 			hoverIcon: "var(--whatsapp-color)",

@@ -55,7 +55,7 @@ export function useDraggableMarquee({ speed = 80, direction = "left" }: Options 
 		[direction],
 	);
 
-	const animate = useCallback(
+	const step = useCallback(
 		(time: number) => {
 			if (!initializedRef.current && innerRef.current) {
 				posRef.current = direction === "right" ? -getHalfWidth() : 0;
@@ -72,18 +72,20 @@ export function useDraggableMarquee({ speed = 80, direction = "left" }: Options 
 				);
 				applyTransform(posRef.current);
 			}
-
-			rafRef.current = requestAnimationFrame(animate);
 		},
 		[speed, direction, normalize],
 	);
 
 	useEffect(() => {
-		rafRef.current = requestAnimationFrame(animate);
+		const loop = (time: number) => {
+			step(time);
+			rafRef.current = requestAnimationFrame(loop);
+		};
+		rafRef.current = requestAnimationFrame(loop);
 		return () => {
 			if (rafRef.current !== undefined) cancelAnimationFrame(rafRef.current);
 		};
-	}, [animate]);
+	}, [step]);
 
 	const runInertia = useCallback(
 		(velocity: number) => {

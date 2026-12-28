@@ -33,7 +33,18 @@ import {
 	SiGoogle,
 	SiCloudinary,
 	SiClaude,
+	SiExpo,
+	SiStrapi,
+	SiMercadopago,
+	SiGithubactions,
+	SiCloudflare,
+	SiSentry,
+	SiVitest,
+	SiPwa,
+	SiSqlite,
+	SiTelegram,
 } from "react-icons/si";
+import { TbBrandReactNative } from "react-icons/tb";
 import type { IconType } from "react-icons";
 
 // Mapa de nombre de icono a componente
@@ -68,6 +79,17 @@ const iconMap: Record<string, IconType> = {
 	SiGoogle,
 	SiCloudinary,
 	SiClaude,
+	SiExpo,
+	SiStrapi,
+	SiMercadopago,
+	SiGithubactions,
+	SiCloudflare,
+	SiSentry,
+	SiVitest,
+	SiPwa,
+	SiSqlite,
+	SiTelegram,
+	TbBrandReactNative,
 };
 
 // Colores de marca para cada icono
@@ -102,6 +124,17 @@ const iconColors: Record<string, string> = {
 	SiGoogle: "#4285F4",
 	SiCloudinary: "#3448C5",
 	SiClaude: "#CC785C",
+	SiExpo: "var(--text-primary)",
+	SiStrapi: "#4945FF",
+	SiMercadopago: "#00B1EA",
+	SiGithubactions: "#2088FF",
+	SiCloudflare: "#F38020",
+	SiSentry: "var(--text-primary)",
+	SiVitest: "#6E9F18",
+	SiPwa: "var(--text-primary)",
+	SiSqlite: "#0F80CC",
+	SiTelegram: "#26A5E4",
+	TbBrandReactNative: "#61DAFB",
 };
 
 interface TechIconProps {

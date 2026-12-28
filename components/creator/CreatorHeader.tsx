@@ -4,14 +4,14 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useLocale } from "@/i18n/locale-provider";
-import { Mail } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { toast } from "sonner";
 import Image from "next/image";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { getCreatorById } from "@/data/creators";
 import { fadeUpHeader } from "@/lib/animations";
-import { cdnThumb, cdnFull, cdnPortrait } from "@/lib/cloudinary";
+import { cdnPortrait } from "@/lib/cloudinary";
 import CreatorPreview from "@/components/common/CreatorPreview";
 
 interface CreatorHeaderProps {
@@ -88,6 +88,16 @@ export default function CreatorHeader({ creatorId }: CreatorHeaderProps) {
                                 >
                                     <Mail size={16} />
                                 </button>
+                            )}
+                            {creator.cv && (
+                                <a
+                                    href={creator.cv}
+                                    download
+                                    className="h-9 px-4 inline-flex items-center gap-2 rounded-full border border-border bg-card text-secondary text-sm font-medium no-underline transition-all duration-200 hover:border-coral hover:text-coral"
+                                >
+                                    <Download size={16} />
+                                    {t("downloadCv")}
+                                </a>
                             )}
                         </div>
                     </div>

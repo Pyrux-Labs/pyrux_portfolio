@@ -5,7 +5,8 @@
     "description": "We create modern websites and custom systems to take your business to the next level."
   },
   "HeroButtons": {
-    "contact": "Contact us",
+    "contact": "Message us on WhatsApp",
+    "whatsAppMessage": "Hi! I have a question",
     "pricing": "Pricing & Packages"
   },
   "OurProjects": {
@@ -31,8 +32,8 @@
   },
   "StatsBar": {
     "projects": "Projects launched",
-    "clients": "Businesses empowered",
-    "years": "Years in the market"
+    "clients": "Clients empowered",
+    "years": "{count, plural, one {Year} other {Years}} in the market"
   },
   "ContactUs": {
     "sectionTitle": "Contact Us",
@@ -66,12 +67,10 @@
   "PackageCard": {
     "selected": "selected",
     "deliveryLabel": "Delivery:",
-    "maintenancePrefix": "Maint.",
     "customTagline": "For projects without limits — systems, AI, custom platforms.",
     "customDeliveryLabel": "Delivery time:",
     "customCta": "Get a quote"
   },
-  "MaintenanceCard": {},
   "MaintenanceGrid": {
     "heading": "Maintenance included"
   },
@@ -96,7 +95,7 @@
   },
   "ClientsPage": {
     "title": "Our Clients",
-    "subtitle": "Every client is a problem solved. Meet the companies that trust Pyrux.",
+    "subtitle": "Every client is a problem solved. Meet the people who trust Pyrux.",
     "backToHome": "Back to home",
     "viewDetailsAria": "View details of {name}"
   },
@@ -107,6 +106,7 @@
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
     "emailAria": "Copy email",
+    "downloadCv": "Download CV",
     "viewPhotoAria": "View photo of {name}",
     "toastSuccess": "Email copied to clipboard",
     "featured": "Featured",
@@ -125,23 +125,27 @@
     "selectedPlan": "Selected plan",
     "ctaWhatsApp": "Contact via WhatsApp",
     "whatsAppMessage": "Hi! I'm interested in the {name} plan",
-    "discountBadge": "30% OFF",
-    "discountText": "Launch offer — first 5 clients get 30% off. Almost full!"
-  },
-  "NotFound": {
-    "code": "404",
-    "title": "Page not found",
-    "message": "Sorry, the page you're looking for doesn't exist or has been moved.",
-    "backToHome": "Back to home"
+    "noUpfrontBadge": "No upfront payment",
+    "noUpfrontText": "You pay a fixed monthly fee and can cancel at any time."
   },
   "Navigation": {
-    "backToHome": "Back to home"
+    "backToHome": "Back to home",
+    "backToTop": "Back to top"
   },
   "LanguageToggle": {
     "switchToEnglish": "Switch to English",
     "switchToSpanish": "Cambiar a español"
   },
+  "ThemeToggle": {
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode"
+  },
   "Modal": {
     "closeAria": "Close modal"
+  },
+  "ImagePreview": {
+    "close": "Close image",
+    "previous": "Previous image",
+    "next": "Next image"
   }
 }

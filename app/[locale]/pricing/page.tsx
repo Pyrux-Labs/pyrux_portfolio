@@ -4,6 +4,7 @@
 
 import type { Metadata } from "next";
 import { faqItems } from "@/data/faq";
+import { packages } from "@/data/packages";
 import { services } from "@/data/services";
 import type { Locale } from "@/i18n/config";
 import BackLink from "@/components/ui/BackLink";
@@ -22,12 +23,13 @@ export async function generateMetadata({ params }: PricingPageProps): Promise<Me
 	const { locale } = await params;
 	const isEs = locale === "es";
 	const url = `${BASE_URL}/${locale}/pricing`;
+	const fromPrice = packages[locale as Locale][0].price;
 
 	return {
 		title: isEs ? "Precios y Paquetes — Pyrux" : "Pricing & Packages — Pyrux",
 		description: isEs
-			? "Paquetes de desarrollo web profesional. Landing pages, sitios corporativos, e-commerce y más. Precios en dólares, código a medida, soporte incluido."
-			: "Professional web development packages. Landing pages, corporate sites, e-commerce and more. USD pricing, custom code, support included.",
+			? `Paquetes de desarrollo web desde ${fromPrice}, sin pago inicial. Landing pages, sitios corporativos y e-commerce, con código a medida y soporte incluido.`
+			: `Web development packages from ${fromPrice}, no upfront payment. Landing pages, corporate sites and e-commerce, with custom code and support included.`,
 		alternates: {
 			canonical: url,
 			languages: {

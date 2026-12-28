@@ -8,6 +8,7 @@ import { useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { cdnFull } from "@/lib/cloudinary";
 
 interface CreatorPreviewProps {
@@ -17,6 +18,7 @@ interface CreatorPreviewProps {
 }
 
 export default function CreatorPreview({ publicId, alt, onClose }: CreatorPreviewProps) {
+	const t = useTranslations("ImagePreview");
 	const handleKeyDown = useCallback(
 		(e: KeyboardEvent) => {
 			if (e.key === "Escape") onClose();
@@ -52,7 +54,7 @@ export default function CreatorPreview({ publicId, alt, onClose }: CreatorPrevie
 				<button
 					onClick={onClose}
 					className="absolute top-4 right-4 z-10 w-9 h-9 grid place-items-center rounded-full border border-border bg-card text-secondary transition-[border-color,color] duration-200 hover:border-coral hover:text-coral cursor-pointer"
-					aria-label="Cerrar preview">
+					aria-label={t("close")}>
 					<X size={18} />
 				</button>
 

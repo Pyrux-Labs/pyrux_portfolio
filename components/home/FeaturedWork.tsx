@@ -51,8 +51,8 @@ export default function FeaturedWork() {
 	// Duplicate cards for infinite scroll effect
 	// Projects: 4x copies so total width matches companies (12 cards each) → same 110s duration = same speed
 	const projectCards = [...localeProjects, ...localeProjects, ...localeProjects, ...localeProjects];
-	// 12x copies to maintain carousel density while companies.ts has only real entries
-	const companyCards = Array(12)
+	// Repeat until there are 12 cards: keeps carousel density while companies.ts has only real entries
+	const companyCards = Array(Math.ceil(12 / localeCompanies.length))
 		.fill(null)
 		.flatMap(() => localeCompanies);
 

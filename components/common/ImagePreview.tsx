@@ -8,6 +8,7 @@ import { useEffect, useCallback, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { cdnFull } from "@/lib/cloudinary";
 
 interface ImagePreviewProps {
@@ -27,6 +28,7 @@ export default function ImagePreview({
     alt,
     onClose,
 }: ImagePreviewProps) {
+    const t = useTranslations("ImagePreview");
     const [index, setIndex] = useState(initialIndex);
     const hasMultiple = images.length > 1;
 
@@ -49,17 +51,15 @@ export default function ImagePreview({
         setOffset({ x: 0, y: 0 });
     }, []);
 
-    // reset zoom when image changes
-    useEffect(() => { resetZoom(); }, [index, resetZoom]);
-
-    const prev = useCallback(
-        () => setIndex((i) => (i - 1 + images.length) % images.length),
-        [images.length],
-    );
-    const next = useCallback(
-        () => setIndex((i) => (i + 1) % images.length),
-        [images.length],
-    );
+    // changing image also resets the zoom
+    const prev = useCallback(() => {
+        setIndex((i) => (i - 1 + images.length) % images.length);
+        resetZoom();
+    }, [images.length, resetZoom]);
+    const next = useCallback(() => {
+        setIndex((i) => (i + 1) % images.length);
+        resetZoom();
+    }, [images.length, resetZoom]);
 
     const handleKeyDown = useCallback(
         (e: KeyboardEvent) => {
@@ -154,7 +154,7 @@ export default function ImagePreview({
                 <button
                     onClick={onClose}
                     className="absolute top-4 right-4 z-10 w-9 h-9 grid place-items-center rounded-full border border-border bg-card text-secondary transition-[border-color,color] duration-200 hover:border-coral hover:text-coral cursor-pointer"
-                    aria-label="Cerrar preview"
+                    aria-label={t("close")}
                 >
                     <X size={18} />
                 </button>
@@ -164,7 +164,7 @@ export default function ImagePreview({
                     <button
                         onClick={prev}
                         className="absolute left-4 z-10 w-9 h-9 grid place-items-center rounded-full border border-border bg-card text-secondary transition-[border-color,color] duration-200 hover:border-coral hover:text-coral cursor-pointer"
-                        aria-label="Imagen anterior"
+                        aria-label={t("previous")}
                     >
                         <ChevronLeft size={18} />
                     </button>
@@ -209,7 +209,7 @@ export default function ImagePreview({
                     <button
                         onClick={next}
                         className="absolute right-4 z-10 w-9 h-9 grid place-items-center rounded-full border border-border bg-card text-secondary transition-[border-color,color] duration-200 hover:border-coral hover:text-coral cursor-pointer"
-                        aria-label="Imagen siguiente"
+                        aria-label={t("next")}
                     >
                         <ChevronRight size={18} />
                     </button>

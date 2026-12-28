@@ -17,12 +17,13 @@ export default function StatsBar() {
 
 	const projectCount = getProjectsByCreator("pyrux", locale).length;
 	const clientCount = companies[locale].length;
-	const yearsActive = Math.max(1, new Date().getFullYear() - 2025);
+	// Pyrux arrancó en enero de 2026
+	const yearsActive = Math.max(1, new Date().getFullYear() - 2026);
 
 	const stats = [
 		{ value: projectCount, label: t("projects") },
 		{ value: clientCount, label: t("clients") },
-		{ value: yearsActive, label: t("years") },
+		{ value: yearsActive, label: t("years", { count: yearsActive }) },
 	];
 
 	return (

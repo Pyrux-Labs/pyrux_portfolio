@@ -12,7 +12,7 @@ import MaintenanceGrid from "@/components/pricing/MaintenanceGrid";
 import { packages } from "@/data/packages";
 import type { PlanCategory, PlanColor } from "@/types/pricing.types";
 import { staggerContainerFast } from "@/lib/animations";
-import { gtag } from "@/lib/gtag";
+import { whatsappUrl } from "@/data/contacts";
 
 const ctaColorTokens: Record<PlanColor, { text: string; border: string; bg: string }> = {
 	growth: {
@@ -62,12 +62,12 @@ export default function PackageSection() {
 
 	return (
 		<>
-			{/* Discount banner */}
+			{/* No upfront payment banner */}
 			<div className="flex flex-col min-[480px]:flex-row items-center justify-center gap-2 mb-8 px-4 py-3 rounded-xl border border-gold bg-[var(--surface-gold-tint)] text-center">
 				<span className="shrink-0 px-2.5 py-0.5 rounded-full bg-gold text-[var(--bg-deep)] text-[0.75rem] font-bold tracking-wide">
-					{t("discountBadge")}
+					{t("noUpfrontBadge")}
 				</span>
-				<span className="text-[0.85rem] text-primary font-medium">{t("discountText")}</span>
+				<span className="text-[0.85rem] text-primary font-medium">{t("noUpfrontText")}</span>
 			</div>
 
 			{/* Category toggle */}
@@ -108,10 +108,7 @@ export default function PackageSection() {
 							key={`${pkg.category}-${pkg.number}`}
 							pkg={pkg}
 							isSelected={selectedPkg === idx}
-							onClick={() => {
-						setSelectedPkg(idx);
-						gtag.selectPricingPlan(pkg.name, pkg.category);
-					}}
+							onClick={() => setSelectedPkg(idx)}
 						/>
 					))}
 				</motion.div>
@@ -131,10 +128,9 @@ export default function PackageSection() {
 						</span>
 					</div>
 					<a
-						href={`https://wa.me/5493416941225?text=${encodeURIComponent(t("whatsAppMessage", { name: activePkg.name }))}`}
+						href={whatsappUrl(t("whatsAppMessage", { name: activePkg.name }))}
 						target="_blank"
 						rel="noopener noreferrer"
-						onClick={() => gtag.clickWhatsAppPlan(activePkg.name)}
 						className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border text-[0.85rem] font-semibold transition-all duration-200 shrink-0 w-full min-[400px]:w-auto no-underline hover:brightness-110 hover:scale-[1.02]
 								${ctaColorTokens[activePkg.planColor].text}
 								${ctaColorTokens[activePkg.planColor].border}

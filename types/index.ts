@@ -17,14 +17,16 @@ export interface Project {
 	creatorId: string;
 }
 
+/** Empresa (logo) o particular (photo) */
 export interface Company {
 	id: string;
 	name: string;
-	logo: string;
+	logo?: string;
 	logoDark?: string;
+	photo?: string;
 	summary: string;
 	workDescription: string;
-	websiteUrl: string;
+	websiteUrl?: string;
 	testimonial?: string;
 }
 
@@ -60,6 +62,8 @@ export interface Creator {
 	image: string;
 	photos: string[];
 	role: string;
+	/** PDF en public/cv, en el idioma de la página */
+	cv?: string;
 	socialLinks: SocialLinks;
 }
 

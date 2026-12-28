@@ -1,18 +1,17 @@
 // ═══════════════════════════════════════════════
-// Page /[locale]/[type] — projects | clients
+// Página de /projects y /clients (las rutas están en app/[locale]/)
 // ═══════════════════════════════════════════════
 
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { notFound } from "next/navigation";
 import BackLink from "@/components/ui/BackLink";
 import PageHeading from "@/components/ui/PageHeading";
 import ItemGallery from "@/components/gallery/ItemGallery";
 
 type GalleryType = "projects" | "clients";
 
-interface GalleryPageProps {
-	params: Promise<{ locale: string; type: string }>;
+export interface GalleryRouteProps {
+	params: Promise<{ locale: string }>;
 }
 
 const BASE_URL = "https://www.pyrux.com.ar";
@@ -35,27 +34,21 @@ const meta = {
 	clients: {
 		es: {
 			title: "Clientes — Pyrux",
-			description: "Cada cliente es un problema resuelto. Conocé las empresas que confían en Pyrux.",
-			short: "Las empresas que confían en Pyrux.",
+			description: "Cada cliente es un problema resuelto. Conocé a quienes confían en Pyrux.",
+			short: "Quienes confían en Pyrux.",
 			breadcrumb: "Clientes",
 		},
 		en: {
 			title: "Clients — Pyrux",
-			description: "Every client is a problem solved. Meet the companies that trust Pyrux.",
-			short: "The companies that trust Pyrux.",
+			description: "Every client is a problem solved. Meet the people who trust Pyrux.",
+			short: "The people who trust Pyrux.",
 			breadcrumb: "Clients",
 		},
 	},
 } satisfies Record<GalleryType, Record<"es" | "en", Record<string, string>>>;
 
-export function generateStaticParams() {
-	return [{ type: "projects" }, { type: "clients" }];
-}
-
-export async function generateMetadata({ params }: GalleryPageProps): Promise<Metadata> {
-	const { locale, type } = await params;
-	if (type !== "projects" && type !== "clients") return {};
-
+export async function galleryMetadata(type: GalleryType, { params }: GalleryRouteProps): Promise<Metadata> {
+	const { locale } = await params;
 	const lang = locale === "es" ? "es" : "en";
 	const { title, description, short } = meta[type][lang];
 	const url = `${BASE_URL}/${locale}/${type}`;
@@ -87,13 +80,10 @@ export async function generateMetadata({ params }: GalleryPageProps): Promise<Me
 	};
 }
 
-export default async function GalleryPage({ params }: GalleryPageProps) {
-	const { locale, type } = await params;
-	if (type !== "projects" && type !== "clients") notFound();
-
-	const galleryType = type as GalleryType;
+export default async function GalleryPage({ type, params }: GalleryRouteProps & { type: GalleryType }) {
+	const { locale } = await params;
 	const lang = locale === "es" ? "es" : "en";
-	const namespace = galleryType === "projects" ? "ProjectsPage" : "ClientsPage";
+	const namespace = type === "projects" ? "ProjectsPage" : "ClientsPage";
 	const t = await getTranslations({ locale, namespace });
 	const url = `${BASE_URL}/${locale}/${type}`;
 
@@ -102,7 +92,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 		"@type": "BreadcrumbList",
 		itemListElement: [
 			{ "@type": "ListItem", position: 1, name: locale === "es" ? "Inicio" : "Home", item: `${BASE_URL}/${locale}` },
-			{ "@type": "ListItem", position: 2, name: meta[galleryType][lang].breadcrumb, item: url },
+			{ "@type": "ListItem", position: 2, name: meta[type][lang].breadcrumb, item: url },
 		],
 	});
 
@@ -112,7 +102,7 @@ export default async function GalleryPage({ params }: GalleryPageProps) {
 			<main className="w-full max-w-content mx-auto flex-1 flex flex-col px-4 pt-20 pb-8 min-[481px]:px-6 min-[481px]:pb-10">
 				<BackLink />
 				<PageHeading title={t("title")} subtitle={t("subtitle")} />
-				<ItemGallery type={galleryType} creatorId={galleryType === "projects" ? "pyrux" : undefined} />
+				<ItemGallery type={type} creatorId={type === "projects" ? "pyrux" : undefined} />
 			</main>
 		</>
 	);
