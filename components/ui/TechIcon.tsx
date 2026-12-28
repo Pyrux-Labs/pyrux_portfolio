@@ -18,16 +18,11 @@ import {
 	SiDjango,
 	SiPython,
 	SiPostgresql,
-	SiMongodb,
-	SiRedis,
 	SiDocker,
 	SiGit,
 	SiGithub,
 	SiLinux,
 	SiVercel,
-	SiRender,
-	SiNginx,
-	SiStripe,
 	SiFigma,
 	SiSupabase,
 	SiGoogle,
@@ -43,8 +38,15 @@ import {
 	SiPwa,
 	SiSqlite,
 	SiTelegram,
+	SiShadcnui,
+	SiGoogleanalytics,
+	SiGooglesearchconsole,
+	SiLighthouse,
+	SiTestinglibrary,
+	SiReactquery,
+	SiZod,
 } from "react-icons/si";
-import { TbBrandReactNative } from "react-icons/tb";
+import { TbBrandReactNative, TbLanguage, TbMasksTheater, TbPlugConnected } from "react-icons/tb";
 import type { IconType } from "react-icons";
 
 // Mapa de nombre de icono a componente
@@ -64,16 +66,11 @@ const iconMap: Record<string, IconType> = {
 	SiDjango,
 	SiPython,
 	SiPostgresql,
-	SiMongodb,
-	SiRedis,
 	SiDocker,
 	SiGit,
 	SiGithub,
 	SiLinux,
 	SiVercel,
-	SiRender,
-	SiNginx,
-	SiStripe,
 	SiFigma,
 	SiSupabase,
 	SiGoogle,
@@ -89,7 +86,17 @@ const iconMap: Record<string, IconType> = {
 	SiPwa,
 	SiSqlite,
 	SiTelegram,
+	SiShadcnui,
+	SiGoogleanalytics,
+	SiGooglesearchconsole,
+	SiLighthouse,
+	SiTestinglibrary,
+	SiReactquery,
+	SiZod,
 	TbBrandReactNative,
+	TbLanguage,
+	TbMasksTheater,
+	TbPlugConnected,
 };
 
 // Colores de marca para cada icono
@@ -109,16 +116,11 @@ const iconColors: Record<string, string> = {
 	SiDjango: "#44B78B",
 	SiPython: "#3776AB",
 	SiPostgresql: "#4169E1",
-	SiMongodb: "#47A248",
-	SiRedis: "#DC382D",
 	SiDocker: "#2496ED",
 	SiGit: "#F05032",
 	SiGithub: "var(--text-primary)",
 	SiLinux: "var(--text-primary)",
 	SiVercel: "var(--text-primary)",
-	SiRender: "#46E3B7",
-	SiNginx: "#009639",
-	SiStripe: "#635BFF",
 	SiFigma: "#F24E1E",
 	SiSupabase: "#3ECF8E",
 	SiGoogle: "#4285F4",
@@ -134,7 +136,17 @@ const iconColors: Record<string, string> = {
 	SiPwa: "var(--text-primary)",
 	SiSqlite: "#0F80CC",
 	SiTelegram: "#26A5E4",
+	SiShadcnui: "var(--text-primary)",
+	SiGoogleanalytics: "#E37400",
+	SiGooglesearchconsole: "#458CF5",
+	SiLighthouse: "#F44B21",
+	SiTestinglibrary: "#E33332",
+	SiReactquery: "#FF4154",
+	SiZod: "#3E67B1",
 	TbBrandReactNative: "#61DAFB",
+	TbLanguage: "var(--text-primary)", // next-intl
+	TbMasksTheater: "#2EAD33", // Playwright: su logo son dos máscaras
+	TbPlugConnected: "var(--text-primary)", // MCP
 };
 
 interface TechIconProps {

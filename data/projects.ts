@@ -27,7 +27,6 @@ const projectsBase: ProjectBase[] = [
 			"typescript",
 			"tailwindcss",
 			"supabase",
-			"framer-motion",
 			"vercel",
 		],
 		images: [
@@ -54,7 +53,6 @@ const projectsBase: ProjectBase[] = [
 			"express",
 			"docker",
 			"tailwindcss",
-			"stripe",
 		],
 		images: [
 			"/projects/medmind-panel.webp",
@@ -95,6 +93,7 @@ const projectsBase: ProjectBase[] = [
 			"tailwindcss",
 			"framer-motion",
 			"mercado-pago",
+			"mcp",
 			"pwa",
 			"sentry",
 		],
@@ -124,6 +123,7 @@ const projectsBase: ProjectBase[] = [
 			"postgresql",
 			"tailwindcss",
 			"vitest",
+			"playwright",
 			"sentry",
 			"github-actions",
 		],
@@ -141,7 +141,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_asistente",
-		technologies: ["claude", "python", "nodejs", "telegram", "sqlite", "linux", "git"],
+		technologies: ["claude", "python", "playwright", "nodejs", "telegram", "sqlite", "linux", "git"],
 		images: [
 			"/projects/assistant.webp",
 			"/projects/assistant-dia.webp",
@@ -155,7 +155,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_ecommerce_funcional",
-		technologies: ["react", "javascript", "tailwindcss", "vite", "github-pages"],
+		technologies: ["react", "javascript", "tailwindcss", "vite"],
 		images: [
 			"/projects/react-store.webp",
 			"/projects/react-store-producto.webp",
@@ -168,7 +168,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_busqueda_animes",
-		technologies: ["django", "python", "html", "css", "render", "github-pages"],
+		technologies: ["django", "python", "html", "css"],
 		images: [
 			"/projects/geek-zone.webp",
 			"/projects/geek-zone-buscador.webp",
@@ -200,7 +200,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_landing_moderna",
-		technologies: ["nextjs", "react", "javascript", "css", "github-pages"],
+		technologies: ["nextjs", "react", "javascript", "css"],
 		images: [
 			"/projects/modern-landing.webp",
 			"/projects/modern-landing-articulos.webp",
@@ -212,7 +212,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_todo_list",
-		technologies: ["react", "javascript", "css", "github-pages"],
+		technologies: ["react", "javascript", "css"],
 		images: ["/projects/todo-list.webp"],
 		liveUrl: "https://ginogiorgi.github.io/curso-react-intro/",
 		featured: false,
@@ -221,7 +221,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_ecommerce_basico",
-		technologies: ["javascript", "html", "css", "github-pages"],
+		technologies: ["javascript", "html", "css"],
 		images: ["/projects/basic-store.webp"],
 		liveUrl: "https://ginogiorgi.github.io/cursoFrontendDeveloperJavascriptPractico/",
 		featured: false,
@@ -230,7 +230,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_blog",
-		technologies: ["javascript", "tailwindcss", "html", "css", "github-pages"],
+		technologies: ["javascript", "tailwindcss", "html", "css"],
 		images: ["/projects/async-blog.webp"],
 		liveUrl: "https://ginogiorgi.github.io/asyncLanding/",
 		featured: false,
@@ -239,7 +239,7 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "gino_work_in_progress",
-		technologies: ["html", "css", "javascript", "github-pages"],
+		technologies: ["html", "css", "javascript"],
 		images: ["/projects/work-in-progress.webp"],
 		liveUrl: "https://ginogiorgi.github.io/workInProgress/",
 		featured: false,
