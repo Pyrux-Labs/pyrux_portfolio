@@ -6,7 +6,7 @@ export const faqItems: Record<Locale, FAQItem[]> = {
 		{
 			question: "¿Por qué Pyrux y no una agencia?",
 			answer:
-				"Las agencias cobran hasta un 200% más y tercerizan tu proyecto a un desarrollador inexperto. En Pyrux trabajás directamente con los profesionales que construyen tu producto, garantizando la calidad y el nivel de detalle que una agencia nunca puede ofrecer.",
+				"Las agencias cobran hasta un 300% más y tercerizan tu proyecto a un desarrollador inexperto. En Pyrux trabajás directamente con los profesionales que construyen tu producto, garantizando la calidad y el nivel de detalle que una agencia nunca puede ofrecer.",
 		},
 		{
 			question: "¿Hay garantía de satisfacción?",
@@ -53,7 +53,7 @@ export const faqItems: Record<Locale, FAQItem[]> = {
 		{
 			question: "Why Pyrux instead of an agency?",
 			answer:
-				"Agencies charge up to 200% more and outsource your project to an inexperienced developer. At Pyrux, you work directly with the professionals building your product — guaranteeing the quality and attention to detail that no agency can match.",
+				"Agencies charge up to 300% more and outsource your project to an inexperienced developer. At Pyrux, you work directly with the professionals building your product — guaranteeing the quality and attention to detail that no agency can match.",
 		},
 		{
 			question: "Is there a satisfaction guarantee?",
