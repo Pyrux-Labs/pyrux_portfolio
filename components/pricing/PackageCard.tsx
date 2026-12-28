@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { X, ArrowRight } from "lucide-react";
 import type { PlanColor, ServicePackage } from "@/types/pricing.types";
 import { fadeUpItem } from "@/lib/animations";
-import { gtag } from "@/lib/gtag";
+import { whatsappUrl } from "@/data/contacts";
 
 const colorTokens: Record<
 	PlanColor,
@@ -55,6 +55,7 @@ interface PackageCardProps {
 
 function LegendaryCard({ pkg }: { pkg: ServicePackage }) {
 	const t = useTranslations("PackageCard");
+	const tPricing = useTranslations("PricingPage");
 	return (
 		<motion.div
 			variants={fadeUpItem}
@@ -89,10 +90,10 @@ function LegendaryCard({ pkg }: { pkg: ServicePackage }) {
 
 			{/* CTA */}
 			<a
-				href="https://wa.me/5493416941225"
+				href={whatsappUrl(tPricing("whatsAppMessage", { name: pkg.name }))}
 				target="_blank"
 				rel="noopener noreferrer"
-				onClick={(e) => { e.stopPropagation(); gtag.clickWhatsAppCustom(); }}
+				onClick={(e) => e.stopPropagation()}
 				className="inline-flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl border border-(--pkg-custom) bg-(--pkg-custom-soft) text-(--pkg-custom) font-semibold text-[0.95rem] hover:bg-(--pkg-custom) hover:text-white transition-all duration-200 no-underline group">
 				{t("customCta")}
 				<ArrowRight
@@ -138,20 +139,9 @@ export default function PackageCard({
 			</h3>
 
 			<div className="mb-2">
-				{pkg.discountedPrice ? (
-					<div className="flex items-baseline gap-2 flex-wrap">
-						<span className={`font-display text-2xl font-bold ${c.text}`}>
-							{pkg.discountedPrice}
-						</span>
-						<span className="font-display text-sm text-muted line-through">
-							{pkg.price}
-						</span>
-					</div>
-				) : (
-					<span className={`font-display text-2xl font-bold ${c.text}`}>
-						{pkg.price}
-					</span>
-				)}
+				<span className={`font-display text-2xl font-bold ${c.text}`}>
+					{pkg.price}
+				</span>
 			</div>
 
 			{/* Delivery time */}
@@ -159,14 +149,6 @@ export default function PackageCard({
 				{t("deliveryLabel")}{" "}
 				<span className={`font-semibold ${c.text}`}>{pkg.deliveryTime}</span>
 			</div>
-
-			{/* Maintenance badge */}
-			{pkg.maintenancePrice && (
-				<span
-					className={`inline-flex self-start px-2.5 py-1 rounded-full border text-[0.7rem] font-medium mb-4 ${c.text} ${c.bg} border-current/30`}>
-					{t("maintenancePrefix")} {pkg.maintenancePrice}
-				</span>
-			)}
 
 			<div className="border-t border-border my-3" />
 

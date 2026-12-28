@@ -11,7 +11,10 @@ export default function LanguageToggle() {
 	const pathname = usePathname();
 
 	const handleToggle = () => {
-		router.replace(pathname, { locale: locale === "es" ? "en" : "es" });
+		const next = locale === "es" ? "en" : "es";
+		// <html> está en el layout raíz y no se vuelve a renderizar al cambiar de idioma
+		document.documentElement.lang = next;
+		router.replace(pathname, { locale: next });
 	};
 
 	return (

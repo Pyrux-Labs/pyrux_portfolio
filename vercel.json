@@ -8,17 +8,33 @@
     },
     {
       "source": "/",
+      "has": [{ "type": "header", "key": "Accept-Language" }],
       "destination": "/en",
       "permanent": false
     },
     {
+      "source": "/",
+      "destination": "/es",
+      "permanent": false
+    },
+    {
+      "source": "/:locale(es|en)/creator/gino-ruben-giorgi",
+      "destination": "/:locale/gino-giorgi",
+      "permanent": true
+    },
+    {
+      "source": "/:locale(es|en)/creator/juan-manuel-garcia",
+      "destination": "/:locale/juan-manuel-garcia",
+      "permanent": true
+    },
+    {
       "source": "/es/terms",
-      "destination": "/privacy.html",
+      "destination": "/privacy",
       "permanent": false
     },
     {
       "source": "/en/terms",
-      "destination": "/privacy.html",
+      "destination": "/privacy",
       "permanent": false
     }
   ],

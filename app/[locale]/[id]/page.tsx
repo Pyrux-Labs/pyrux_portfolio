@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════
-// Page /[locale]/creator/[id]
+// Page /[locale]/[id] — perfil de cada integrante (/es/gino-giorgi)
 // ═══════════════════════════════════════════════
 
 import type { Metadata } from "next";
@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { creators } from "@/data/creators";
 import { routing } from "@/i18n/routing";
 import type { Locale } from "@/i18n/config";
+import { cdnFull, cdnShare } from "@/lib/cloudinary";
 import BackLink from "@/components/ui/BackLink";
 import CreatorHeader from "@/components/creator/CreatorHeader";
 import ItemGallery from "@/components/gallery/ItemGallery";
@@ -29,10 +30,10 @@ export async function generateMetadata({ params }: CreatorPageProps): Promise<Me
 	const isEs = locale === "es";
 	const title = creator ? `${creator.name} — Pyrux` : isEs ? "Creador no encontrado — Pyrux" : "Creator not found — Pyrux";
 	const description = creator?.bio ?? (isEs ? "Perfil de creador en Pyrux" : "Creator profile at Pyrux");
-	const url = `${BASE_URL}/${locale}/creator/${id}`;
+	const url = `${BASE_URL}/${locale}/${id}`;
 
 	const ogImage = creator
-		? { url: `${BASE_URL}${creator.image}`, type: "image/webp", width: 800, height: 800, alt: creator.name }
+		? { url: cdnShare(creator.image), type: "image/jpeg", width: 1200, height: 630, alt: creator.name }
 		: { url: `${BASE_URL}/og-image.png`, type: "image/png", width: 1200, height: 630 };
 
 	return {
@@ -41,9 +42,9 @@ export async function generateMetadata({ params }: CreatorPageProps): Promise<Me
 		alternates: {
 			canonical: url,
 			languages: {
-				es: `${BASE_URL}/es/creator/${id}`,
-				en: `${BASE_URL}/en/creator/${id}`,
-				"x-default": `${BASE_URL}/es/creator/${id}`,
+				es: `${BASE_URL}/es/${id}`,
+				en: `${BASE_URL}/en/${id}`,
+				"x-default": `${BASE_URL}/es/${id}`,
 			},
 		},
 		openGraph: {
@@ -57,7 +58,7 @@ export async function generateMetadata({ params }: CreatorPageProps): Promise<Me
 			card: "summary_large_image",
 			title,
 			description,
-			images: [`${BASE_URL}${creator ? creator.image : "/og-image.png"}`],
+			images: [ogImage.url],
 		},
 	};
 }
@@ -68,7 +69,7 @@ export default async function CreatorPage({ params }: CreatorPageProps) {
 	const creator = creators[locale as Locale]?.find((c) => c.id === id);
 	if (!creator) notFound();
 
-	const url = `${BASE_URL}/${locale}/creator/${id}`;
+	const url = `${BASE_URL}/${locale}/${id}`;
 
 	const personSchema = JSON.stringify({
 		"@context": "https://schema.org",
@@ -77,7 +78,7 @@ export default async function CreatorPage({ params }: CreatorPageProps) {
 		jobTitle: creator.role,
 		description: creator.bio,
 		url,
-		image: `https://res.cloudinary.com/dj95v7mro/image/upload/q_auto,f_auto/${creator.image}`,
+		image: cdnFull(creator.image),
 		worksFor: { "@type": "Organization", name: "Pyrux", url: BASE_URL },
 		sameAs: [creator.socialLinks.linkedin, creator.socialLinks.github].filter(Boolean),
 	});

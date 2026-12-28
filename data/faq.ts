@@ -11,12 +11,12 @@ export const faqItems: Record<Locale, FAQItem[]> = {
 		{
 			question: "¿Hay garantía de satisfacción?",
 			answer:
-				"Sí. Incluimos rondas de revisión sin cargo adicional hasta que el resultado te convenza por completo. No publicamos nada que no te represente al 100%.",
+				"Sí. Incluimos revisiones ilimitadas hasta el lanzamiento, sin cargo adicional. No publicamos nada que no te represente al 100%.",
 		},
 		{
 			question: "¿Cuál es el tiempo de respuesta?",
 			answer:
-				"Depende del plan: desde 48 horas en Growth hasta 12 horas en Business y E-Commerce. Cuanto más crítico sea tu negocio, más rápido llegamos.",
+				"Depende del plan: menos de 24 horas en Business, E-Commerce Pro y E-Commerce Enterprise, y menos de 48 en el resto. Cuanto más crítico sea tu negocio, más rápido llegamos.",
 		},
 		{
 			question: "¿Los precios son en dólares o en pesos?",
@@ -31,12 +31,17 @@ export const faqItems: Record<Locale, FAQItem[]> = {
 		{
 			question: "¿Puedo actualizar el contenido yo mismo?",
 			answer:
-				"Los planes Pro en adelante incluyen un panel de administración para que gestiones el contenido sin depender de nosotros. En el plan Growth, las actualizaciones se incluyen dentro del mantenimiento mensual.",
+				"Los planes Pro en adelante incluyen un panel de administración para que gestiones el contenido sin depender de nosotros. En el plan Growth nos escribís y lo actualizamos nosotros, sin costo extra.",
 		},
 		{
-			question: "¿Qué pasa si no quiero contratar mantenimiento?",
+			question: "¿Cómo funciona el pago mensual?",
 			answer:
-				"Sin problema. Te entregamos el proyecto completo, documentado y listo para que lo administres vos o cualquier desarrollador que elijas.",
+				"No hay pago inicial ni mínimo de meses. Pagás una cuota fija que incluye el diseño, el desarrollo, el hosting, los cambios y el soporte.",
+		},
+		{
+			question: "¿Qué pasa si doy de baja?",
+			answer:
+				"Podés darte de baja cuando quieras, avisando antes de que empiece el mes siguiente. La página deja de estar online, y el dominio, los textos y las fotos son tuyos y te los llevás.",
 		},
 		{
 			question: "¿Cuánto tarda realmente un proyecto?",
@@ -53,12 +58,12 @@ export const faqItems: Record<Locale, FAQItem[]> = {
 		{
 			question: "Is there a satisfaction guarantee?",
 			answer:
-				"Yes. We include unlimited revision rounds at no extra cost until you're fully satisfied. We don't publish anything that doesn't represent you 100%.",
+				"Yes. We include unlimited revisions until launch, at no extra cost. We don't publish anything that doesn't represent you 100%.",
 		},
 		{
 			question: "What is the response time?",
 			answer:
-				"It depends on the plan: from 48 hours on Growth to 12 hours on Business and E-Commerce. The more critical your business, the faster we respond.",
+				"It depends on the plan: within 24 hours on Business, E-Commerce Pro and E-Commerce Enterprise, and within 48 on the rest. The more critical your business, the faster we respond.",
 		},
 		{
 			question: "Are prices in dollars or pesos?",
@@ -73,12 +78,17 @@ export const faqItems: Record<Locale, FAQItem[]> = {
 		{
 			question: "Can I update the content myself?",
 			answer:
-				"The Pro plan and above include an admin panel so you can manage your content without relying on us. On the Growth plan, updates are handled as part of the monthly maintenance.",
+				"The Pro plan and above include an admin panel so you can manage your content without relying on us. On the Growth plan you write to us and we update it for you, at no extra cost.",
 		},
 		{
-			question: "What if I don't want a maintenance plan?",
+			question: "How does the monthly payment work?",
 			answer:
-				"No problem. We deliver the full project, documented and ready for you or any developer you choose to manage.",
+				"There is no upfront payment and no minimum term. You pay a fixed fee that covers design, development, hosting, changes and support.",
+		},
+		{
+			question: "What happens if I cancel?",
+			answer:
+				"You can cancel at any time, letting us know before the next month starts. The site goes offline, and the domain, the copy and the photos are yours to keep.",
 		},
 		{
 			question: "How long does a project actually take?",

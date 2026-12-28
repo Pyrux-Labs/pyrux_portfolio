@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -20,14 +21,12 @@ const organizationSchema = {
 	image: `${BASE_URL}/og-image.png`,
 	description:
 		"Desarrollamos software a medida en Rosario: sitios web, sistemas de gestión, automatizaciones e integraciones. Código real, resultados concretos.",
-	telephone: "+54 9 341 694 1225",
+	telephone: "+54 9 351 879 6886",
 	serviceType: "Desarrollo de Software",
 	address: {
 		"@type": "PostalAddress",
-		streetAddress: "San Luis 2267",
 		addressLocality: "Rosario",
 		addressRegion: "Santa Fe",
-		postalCode: "2000",
 		addressCountry: "AR",
 	},
 	areaServed: [
@@ -164,6 +163,8 @@ export default function RootLayout({
 			</head>
 			<body>
 				{children}
+				{/* Visitas (Vercel Web Analytics): sin cookies. En local da 404, solo existe en Vercel */}
+				<Script src="/_vercel/insights/script.js" />
 			</body>
 		</html>
 	);

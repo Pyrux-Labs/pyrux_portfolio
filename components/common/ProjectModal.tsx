@@ -176,6 +176,7 @@ export default function ProjectModal({
 								{
 									year: "numeric",
 									month: "long",
+									timeZone: "UTC",
 								},
 							)}
 						</p>

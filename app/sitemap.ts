@@ -30,10 +30,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 	const creatorRoutes = locales.flatMap((locale) =>
 		creators[defaultLocale].map((creator) => {
 			const languages: Record<string, string> = {};
-			locales.forEach((l) => { languages[l] = `${BASE_URL}/${l}/creator/${creator.id}`; });
+			locales.forEach((l) => { languages[l] = `${BASE_URL}/${l}/${creator.id}`; });
 
 			return {
-				url: `${BASE_URL}/${locale}/creator/${creator.id}`,
+				url: `${BASE_URL}/${locale}/${creator.id}`,
 				lastModified: new Date(),
 				changeFrequency: "monthly" as const,
 				priority: 0.7,

@@ -9,23 +9,18 @@ import { useTranslations } from "next-intl";
 import { Building2, Quote } from "lucide-react";
 import Image from "next/image";
 import type { Company } from "@/types";
-import { cdnFull } from "@/lib/cloudinary";
+import { companyImages } from "@/lib/company-images";
 
 interface CompanyCardProps {
 	company: Company;
 	onClick?: () => void;
+	/** In a grid the card shrinks to its column; in a carousel it keeps a minimum width */
+	inGrid?: boolean;
 	priority?: boolean;
 	headingLevel?: 2 | 3;
 }
 
 function CompanyLogo({ company, size, priority = false }: { company: Company; size: number; priority?: boolean }) {
-	const logos = company.logoDark
-		? [
-				{ src: cdnFull(company.logo), className: "logo-for-light w-full h-full object-contain" },
-				{ src: cdnFull(company.logoDark), className: "logo-for-dark w-full h-full object-contain" },
-			]
-		: [{ src: cdnFull(company.logo), className: "w-full h-full object-contain" }];
-
 	const handleError = (e: React.SyntheticEvent<HTMLImageElement>) => {
 		e.currentTarget.style.display = "none";
 		e.currentTarget.nextElementSibling?.classList.remove("hidden");
@@ -35,11 +30,11 @@ function CompanyLogo({ company, size, priority = false }: { company: Company; si
 		<div
 			className="rounded-full border-2 border-border bg-elevated flex items-center justify-center shrink-0 overflow-hidden"
 			style={{ width: size, height: size }}>
-			{logos.map(({ src, className }, i) => (
+			{companyImages(company).map(({ src, className }, i) => (
 				<Image
 					key={src}
 					src={src}
-					alt={`${company.name} logo`}
+					alt={company.photo ? company.name : `${company.name} logo`}
 					width={size}
 					height={size}
 					className={className}
@@ -64,7 +59,7 @@ function Testimonial({ text, wrapClass, textClass }: { text: string; wrapClass: 
 	);
 }
 
-export default function CompanyCard({ company, onClick, priority = false, headingLevel = 3 }: CompanyCardProps) {
+export default function CompanyCard({ company, onClick, inGrid = false, priority = false, headingLevel = 3 }: CompanyCardProps) {
 	const Heading = `h${headingLevel}` as "h2" | "h3";
 	const t = useTranslations("CompanyCard");
 
@@ -94,7 +89,7 @@ export default function CompanyCard({ company, onClick, priority = false, headin
 
 	return (
 		<motion.div
-			className={`${baseClass} flex flex-col gap-2 p-4 h-56 overflow-hidden shrink-0 min-w-72 max-w-80 max-[480px]:min-w-64 max-[480px]:max-w-72 max-[480px]:p-3`}
+			className={`${baseClass} flex flex-col gap-2 p-4 h-56 overflow-hidden shrink-0 max-w-80 max-[480px]:max-w-72 max-[480px]:p-3 ${inGrid ? "min-w-0" : "min-w-72 max-[480px]:min-w-64"}`}
 			{...motionProps}>
 			<div className="flex items-start gap-3 flex-1 mt-2">
 				<div className="flex flex-col gap-1.5 min-w-0 flex-1">

@@ -21,7 +21,7 @@
 
 ## What is this?
 
-A production-ready portfolio site showcasing Pyrux's services, clients, team, and pricing. It's fully bilingual (Spanish / English), supports dark and light modes, and is deployed as a static site on GitHub Pages — zero server, zero backend, just fast pre-rendered HTML.
+A production-ready portfolio site showcasing Pyrux's services, clients, team, and pricing. It's fully bilingual (Spanish / English), supports dark and light modes, and is deployed as a static site on Vercel — zero server, zero backend, just fast pre-rendered HTML.
 
 ---
 
@@ -35,18 +35,18 @@ A production-ready portfolio site showcasing Pyrux's services, clients, team, an
 - **Bilingual (ES / EN)** — powered by `next-intl`, language toggled client-side without page reload
 - **Animated hero** — floating SVG logo with gradient-shift keyframe animation
 - **Vertical timeline** — process section with staggered scroll animations and decorative step numbers
-- **WhatsApp FAB** — floating action button for quick client contact
+- **One-tap WhatsApp contact** — from the hero, every plan and the contact section
 
 ### Architecture
 - **Static export** — full SSG via `output: 'export'`, no server required
 - **React 19 + React Compiler** — automatic memoization, zero manual `useMemo`/`useCallback`
-- **Server / Client component pattern** — every route has a Server Component (`page.tsx`) for metadata and a Client Component (`*PageClient.tsx`) for all logic and UI
+- **Server / Client component pattern** — every route is a Server Component (metadata and composition); Client Components hold only the interactive parts
 - **Modular pricing page** — fully decomposed into cards, sections, data files, and types
 - **All content in `data/`** — locale-aware static arrays, no fetching, no CMS
 
 ### SEO
 - Structured data (JSON-LD): `Organization`, `LocalBusiness`, `WebSite`, `FAQPage`, `BreadcrumbList`
-- Dynamic `sitemap.ts` including all creator routes
+- Dynamic `sitemap.ts` including every profile
 - `hreflang` alternate links for bilingual indexing
 - Per-route `metadata` with OG and Twitter card images
 - Canonical URLs on every page
@@ -63,10 +63,10 @@ A production-ready portfolio site showcasing Pyrux's services, clients, team, an
 | Styling | Tailwind CSS v4 |
 | Animation | Framer Motion 12 |
 | Icons | Lucide React + React Icons |
-| i18n | next-intl 4.8.3 |
+| i18n | next-intl 4 |
 | Toasts | Sonner 2 |
 | Compiler | babel-plugin-react-compiler |
-| Deploy | GitHub Pages via GitHub Actions |
+| Deploy | Vercel (static export) |
 
 ---
 
@@ -75,43 +75,22 @@ A production-ready portfolio site showcasing Pyrux's services, clients, team, an
 ```
 pyrux_portfolio/
 ├── app/
-│   ├── page.tsx                  # Landing (Server Component)
-│   ├── layout.tsx                # Root layout — metadata, theme, FOUC/FOWL scripts
+│   ├── layout.tsx                # Root layout — metadata, theme, structured data
 │   ├── globals.css               # CSS variable design system
-│   ├── sitemap.ts                # Dynamic XML sitemap
-│   ├── pricing/                  # Modular pricing page
-│   │   ├── page.tsx
-│   │   ├── PricesPageClient.tsx
-│   │   ├── components/           # PackageCard, MaintenanceGrid, FAQSection…
-│   │   ├── _types/               # pricing.types.ts
-│   │   └── _data/                # packages, steps, faq arrays
-│   ├── projects/
-│   ├── clients/
-│   └── creator/[id]/
-│
+│   ├── sitemap.ts · not-found.tsx
+│   └── [locale]/                 # /es and /en
+│       ├── page.tsx              # Landing
+│       ├── projects/ · clients/ · pricing/
+│       └── [id]/                 # Profiles: /es/gino-giorgi
 ├── components/
-│   ├── sections/                 # Hero, OurProjects, OurTeam, OurStack, ContactUs…
-│   ├── cards/                    # ProjectCard, CompanyCard, PackageCard…
-│   ├── modals/                   # ProjectModal, CompanyModal, CreatorModal
+│   ├── home/ · pricing/ · creator/ · gallery/
+│   ├── common/                   # Project and client cards and modals
 │   ├── ui/                       # Section, Badge, Modal, TechIcon, StarBackground…
-│   └── layout/                   # ThemeToggle, LanguageToggle, Footer, WhatsAppFAB
-│
-├── data/                         # All static content (locale-aware)
-│   ├── projects.ts               # Record<Locale, Project[]>
-│   ├── companies.ts              # Record<Locale, Company[]>
-│   ├── creators.ts               # Record<Locale, Creator[]>
-│   ├── personalProjects.ts       # Record<Locale, PersonalProject[]>
-│   └── technologies.ts           # Technology[] (26 techs, global)
-│
-├── hooks/
-│   ├── useDraggableMarquee.ts    # Infinite drag carousel
-│   ├── useDragScroll.ts          # Image gallery drag scroll
-│   └── useCopyToClipboard.ts     # Clipboard with timeout + fallback
-│
-├── i18n/                         # next-intl config and locale provider
-├── messages/                     # es.json, en.json
-├── types/index.ts                # Project, Company, Creator, Technology…
-└── .github/workflows/deploy.yml  # CI/CD → GitHub Pages
+│   └── layout/                   # ThemeToggle, LanguageToggle, Footer
+├── data/                         # All content (locale-aware)
+├── messages/                     # UI copy: es.json, en.json
+├── hooks/ · lib/ · i18n/ · types/
+└── public/                       # Captures, client photos, CVs
 ```
 
 ---
@@ -190,11 +169,7 @@ Rules:
 
 ## Deployment
 
-Push to `main` triggers the GitHub Actions workflow:
-
-1. Installs dependencies with `npm ci`
-2. Runs `npm run build` — outputs static files to `pyrux_portfolio/out/`
-3. Deploys to GitHub Pages
+Push to `main` deploys to Vercel: it runs `npm run build` and serves the static files in `out/`. Redirects and headers live in `vercel.json`.
 
 No server, no database, no runtime — pure static HTML/CSS/JS.
 
@@ -207,7 +182,6 @@ All content lives in `data/` as TypeScript arrays. To update content:
 - **Projects** → `data/projects.ts`
 - **Clients / Companies** → `data/companies.ts`
 - **Team members** → `data/creators.ts`
-- **Personal projects** → `data/personalProjects.ts`
 - **Technologies** → `data/technologies.ts`
 - **UI copy** → `messages/es.json` and `messages/en.json`
 
@@ -215,17 +189,8 @@ No code changes needed — just edit the data files.
 
 ---
 
-## Roadmap
-
-- [ ] Locale routing via URL segments (`/es/`, `/en/`) for proper bilingual SEO
-- [ ] Real project images and team photos
-- [ ] LinkedIn integration in structured data
-- [ ] Google Search Console sitemap submission
-
----
-
 <div align="center">
 
-Built by [Juan Manuel García](https://github.com/LittleBigPants) and [Gino Ruben Giorgi](https://github.com/ginogiorgi) · [pyrux.com.ar](https://www.pyrux.com.ar)
+Built by [Gino Giorgi](https://github.com/ginogiorgi) and [Juan Manuel García](https://github.com/LittleBigPants) · [pyrux.com.ar](https://www.pyrux.com.ar)
 
 </div>

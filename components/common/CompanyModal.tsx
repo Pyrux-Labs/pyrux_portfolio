@@ -10,7 +10,7 @@ import { Quote } from "lucide-react";
 import ExternalLinkButton from "@/components/ui/ExternalLinkButton";
 import Image from "next/image";
 import type { Company } from "@/types";
-import { cdnFull } from "@/lib/cloudinary";
+import { companyImages } from "@/lib/company-images";
 
 interface CompanyModalProps {
     company: Company | null;
@@ -26,24 +26,6 @@ export default function CompanyModal({
     const t = useTranslations("CompanyModal");
     if (!company) return null;
 
-    const logos = company.logoDark
-        ? [
-              {
-                  src: cdnFull(company.logo),
-                  className: "logo-for-light w-full h-full object-contain",
-              },
-              {
-                  src: cdnFull(company.logoDark),
-                  className: "logo-for-dark w-full h-full object-contain",
-              },
-          ]
-        : [
-              {
-                  src: cdnFull(company.logo),
-                  className: "w-full h-full object-contain",
-              },
-          ];
-
     return (
         <Modal isOpen={isOpen} onClose={onClose} closeLabel={t("closeModal")}>
             {/* Header: nombre (izquierda) / logo (derecha) */}
@@ -56,12 +38,13 @@ export default function CompanyModal({
                         {company.summary}
                     </p>
                 </div>
-                <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-border bg-elevated flex items-center justify-center overflow-hidden p-2">
-                    {logos.map(({ src, className }) => (
+                <div
+                    className={`w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-full border border-border bg-elevated flex items-center justify-center overflow-hidden ${company.photo ? "" : "p-2"}`}>
+                    {companyImages(company).map(({ src, className }) => (
                         <Image
                             key={src}
                             src={src}
-                            alt={`${company.name} logo`}
+                            alt={company.photo ? company.name : `${company.name} logo`}
                             width={80}
                             height={80}
                             className={className}
@@ -100,12 +83,14 @@ export default function CompanyModal({
             )}
 
             {/* Button */}
-            <div className="flex justify-end">
-                <ExternalLinkButton
-                    href={company.websiteUrl}
-                    label={t("visitWebsite")}
-                />
-            </div>
+            {company.websiteUrl && (
+                <div className="flex justify-end">
+                    <ExternalLinkButton
+                        href={company.websiteUrl}
+                        label={t("visitWebsite")}
+                    />
+                </div>
+            )}
         </Modal>
     );
 }

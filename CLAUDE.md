@@ -1,6 +1,6 @@
 # Pyrux Portfolio
 Landing+portfolio of Pyrux (2-person studio: Gino+Juan): projects, clients, tech, creator profiles, pricing. UI es+en (next-intl).
-Prod https://www.pyrux.com.ar · repo github.com/Pyrux-Labs/pyrux_portfolio · GA4 G-XD1K5TMVZ9
+Prod https://www.pyrux.com.ar · repo github.com/Pyrux-Labs/pyrux_portfolio · visits: Vercel Web Analytics (script in app/layout.tsx, no cookies)
 
 ## Cmds
 `npm run dev` (Turbopack) · `npm run build` → out/ (static export; main validation, no tests) · `npm run lint`
@@ -18,11 +18,13 @@ Next.js 16 App Router `output:'export'` · React 19 + React Compiler · TS5 stri
 - No libs outside stack
 - No hardcoded UI strings → `messages/` + `useTranslations`
 - Pages = Server Components (metadata + composition); no `*PageClient.tsx`; interactive logic in descriptively named Client Components
-- Images: store Cloudinary public IDs in `data/`; render via `cdnThumb`/`cdnFull`
+- Images: `data/` stores Cloudinary public IDs or `/projects/x.webp` (public/, needs its `x-sm.webp`, 720 px wide); render via `cdnThumb`/`cdnFull`
+- WhatsApp number lives only in `data/contacts.ts` (`whatsappUrl()`). Prices are fixed monthly fees, no upfront payment, no discounts
+- A profile id is its public URL (`/es/gino-giorgi`): changing it needs a redirect in `vercel.json`, old links are in CVs and LinkedIn
 - Colors via Tailwind tokens/`var()` from `app/globals.css`, not raw hex
 
 ## Deploy
-Vercel static export, images `unoptimized: true`; `vercel.json` redirects `/` → `/es`; build → `out/`
+Vercel static export, images `unoptimized: true`; `vercel.json` redirects `/` by browser language (none → `/es`) and the old `/creator/*` profiles; build → `out/`
 
 ## Read on demand (docs/claude/)
 | file | when |

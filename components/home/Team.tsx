@@ -39,7 +39,7 @@ export default function Team() {
 				{localeCreators.map((creator, i) => (
 					<MotionLink
 						key={creator.id}
-						href={`/creator/${creator.id}`}
+						href={`/${creator.id}`}
 						className="group flex flex-col items-center gap-4 px-7 py-6 rounded-2xl border border-border bg-card-strong backdrop-blur-xl text-primary text-center no-underline transition-[border-color,box-shadow] duration-200 ease-in-out hover:border-coral hover:shadow-[0_12px_40px_var(--shadow-coral-soft)]"
 						variants={cardVariants}
 						initial="hidden"

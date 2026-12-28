@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 export default function ThemeToggle() {
+	const t = useTranslations("ThemeToggle");
 	// Lazy initializer reads localStorage on the client; returns "dark" during SSR.
 	// suppressHydrationWarning on button + span handles the server/client mismatch.
 	const [theme, setTheme] = useState<"dark" | "light">(() => {
@@ -35,10 +37,8 @@ export default function ThemeToggle() {
 			type="button"
 			onClick={toggle}
 			suppressHydrationWarning
-			aria-label={
-				theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-			}
-			title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}>
+			aria-label={theme === "dark" ? t("switchToLight") : t("switchToDark")}
+			title={theme === "dark" ? t("switchToLight") : t("switchToDark")}>
 			<span
 				suppressHydrationWarning
 				className="text-[1.05rem] leading-none text-secondary transition-[transform,color] duration-200 ease-in-out group-hover:text-primary group-hover:rotate-10 group-hover:scale-[1.04]"

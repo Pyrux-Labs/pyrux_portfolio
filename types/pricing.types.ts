@@ -15,9 +15,8 @@ export type PlanCategory = "estandar" | "ecommerce" | "personalizado";
 export interface ServicePackage {
 	number: string;
 	name: string;
+	/** Cuota mensual fija, o "Consultar" */
 	price: string;
-	discountedPrice?: string;
-	maintenancePrice: string;
 	deliveryTime: string;
 	popular: boolean;
 	category: PlanCategory;

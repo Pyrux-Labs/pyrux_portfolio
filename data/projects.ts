@@ -3,7 +3,8 @@
 // creatorId: "pyrux" para proyectos del estudio,
 //            ID del creador para proyectos personales
 // images: Cloudinary public IDs (sin extensión, sin carpeta)
-//         Excepción: paths locales que empiezan con "/"
+//         o "/projects/x.webp" (public/, con su x-sm.webp al lado)
+// El orden de projectsBase es el orden en que se muestran.
 // ═══════════════════════════════════════════════
 
 import type { Project } from "@/types";
@@ -22,12 +23,11 @@ const projectsBase: ProjectBase[] = [
 		id: "landing_page_medmind",
 		technologies: ["nextjs", "typescript", "tailwindcss", "framer-motion"],
 		images: [
-			"2026-03-23-090701_hyprshot_zj1m2w",
-			"2026-03-23-090715_hyprshot_swvta8",
-			"2026-03-23-090724_hyprshot_hrt17n",
-			"2026-03-23-090751_hyprshot_rlrab6",
-			"2026-03-23-090822_hyprshot_ov805i",
-			"2026-03-23-090837_hyprshot_bvk5jq",
+			"/projects/medmind.webp",
+			"/projects/medmind-inicio.webp",
+			"/projects/medmind-nosotros.webp",
+			"/projects/medmind-novedades.webp",
+			"/projects/medmind-contacto.webp",
 		],
 		liveUrl: "https://www.medmind.com.ar",
 		featured: true,
@@ -36,28 +36,27 @@ const projectsBase: ProjectBase[] = [
 	},
 	{
 		id: "cms_medmind",
-		technologies: ["nodejs", "express", "stripe", "postgresql", "docker"],
+		technologies: ["nextjs", "typescript", "supabase", "postgresql", "tailwindcss"],
 		images: [
-			"cms_medmind_1_a99vyl",
-			"cms_medmind_2_pmdkwu",
-			"cms_medmind_3_lbthh6",
-			"cms_medmind_4_pct74n",
+			"/projects/medmind-panel.webp",
+			"/projects/medmind-panel-lista.webp",
+			"/projects/medmind-panel-vista.webp",
 		],
 		featured: true,
-		date: "2026-01-01",
+		date: "2026-12-01",
 		creatorId: "pyrux",
 	},
 	{
 		id: "pyrux_portfolio",
 		technologies: ["nextjs", "typescript", "tailwindcss", "framer-motion"],
 		images: [
-			"2026-03-23-153843_hyprshot_nf5col",
-			"2026-03-23-153904_hyprshot_kysyvd",
-			"2026-03-23-153929_hyprshot_zvwpy9",
-			"2026-03-23-153939_hyprshot_jkmqdp",
-			"2026-03-23-153950_hyprshot_cp4hur",
-			"2026-03-23-154004_hyprshot_sbepy9",
-			"2026-03-23-154024_hyprshot_yulgki",
+			"/projects/pyrux.webp",
+			"/projects/pyrux-inicio.webp",
+			"/projects/pyrux-claro.webp",
+			"/projects/pyrux-perfil.webp",
+			"/projects/pyrux-proceso.webp",
+			"/projects/pyrux-cel-proyectos.webp",
+			"/projects/pyrux-cel-perfil.webp",
 		],
 		liveUrl: "https://www.pyrux.com.ar",
 		featured: true,
@@ -68,15 +67,12 @@ const projectsBase: ProjectBase[] = [
 		id: "goal_planner",
 		technologies: ["nextjs", "typescript", "tailwindcss", "framer-motion", "supabase"],
 		images: [
-			"2026-03-23-075519_hyprshot_rsnbhk",
-			"2026-03-23-075545_hyprshot_mihlfr",
-			"2026-03-23-075622_hyprshot_mc20hf",
-			"2026-03-23-080150_hyprshot_virzur",
-			"2026-03-23-080217_hyprshot_c7dtuq",
-			"2026-03-23-080251_hyprshot_ogc6oz",
-			"2026-03-23-080323_hyprshot_nsjzmg",
-			"2026-03-23-080409_hyprshot_iy7eob",
-			"2026-03-23-080420_hyprshot_yde9k8",
+			"/projects/goal-planner.webp",
+			"/projects/goal-planner-hoy.webp",
+			"/projects/goal-planner-calendario.webp",
+			"/projects/goal-planner-estadisticas.webp",
+			"/projects/goal-planner-cel-hoy.webp",
+			"/projects/goal-planner-cel-objetivos.webp",
 		],
 		liveUrl: "https://www.goalplanner.com.ar",
 		featured: true,
@@ -84,82 +80,61 @@ const projectsBase: ProjectBase[] = [
 		creatorId: "pyrux",
 	},
 
-	// ── Proyectos personales — Juan ───────────────
+	// ── Proyectos personales — Gino (por orden de importancia) ──
 	{
-		id: "job_finder",
-		technologies: ["react", "typescript", "nodejs", "postgresql"],
-		images: [],
-		githubUrl: "https://github.com/LittleBigPants/job-finder",
-		featured: false,
-		date: "2025-08-01",
-		creatorId: "juan-manuel-garcia",
+		id: "gino_tanda",
+		technologies: ["nextjs", "typescript", "three-js", "supabase", "postgresql", "tailwindcss"],
+		images: [
+			"/projects/tanda.webp",
+			"/projects/tanda-penal.webp",
+			"/projects/tanda-gol.webp",
+			"/projects/tanda-modos.webp",
+		],
+		liveUrl: "https://tanda2026.com.ar",
+		githubUrl: "https://github.com/ginogiorgi/tanda",
+		featured: true,
+		date: "2026-06-01",
+		creatorId: "gino-giorgi",
 	},
 	{
-		id: "task_api",
-		technologies: ["nodejs", "express", "postgresql", "docker"],
-		images: [],
-		githubUrl: "https://github.com/LittleBigPants/task-api",
-		featured: false,
-		date: "2025-05-01",
-		creatorId: "juan-manuel-garcia",
+		id: "gino_asistente",
+		technologies: ["claude", "python", "nodejs", "linux", "git"],
+		images: [
+			"/projects/assistant.webp",
+			"/projects/assistant-dia.webp",
+			"/projects/assistant-rutina.webp",
+			"/projects/assistant-turnos.webp",
+			"/projects/assistant-mensajes.webp",
+		],
+		featured: true,
+		date: "2026-11-01",
+		creatorId: "gino-giorgi",
 	},
-	{
-		id: "auth_boilerplate",
-		technologies: ["nodejs", "typescript", "postgresql", "express"],
-		images: [],
-		githubUrl: "https://github.com/LittleBigPants/auth-boilerplate",
-		featured: false,
-		date: "2025-02-01",
-		creatorId: "juan-manuel-garcia",
-	},
-
-	// ── Proyectos personales — Gino ───────────────
 	{
 		id: "gino_ecommerce_funcional",
 		technologies: ["react", "tailwindcss", "vite", "github-pages"],
 		images: [
-			"main-page_fp8su7",
-			"log-in_v8rlfr",
-			"sign-up_kuwlfg",
-			"product-detail_pbkowt",
-			"checkout-menu_zcn45w",
-			"my-orders_isohqt",
-			"my-order_gh7mrg",
-			"my-account_yedhs7",
-			"edit-account_cc8kay",
+			"/projects/react-store.webp",
+			"/projects/react-store-producto.webp",
+			"/projects/react-store-carrito.webp",
 		],
 		liveUrl: "https://ginogiorgi.github.io/E-Commerse-React-Vite-Tailwind/login",
 		featured: true,
 		date: "2023-12-27",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_busqueda_animes",
-		technologies: ["django", "python", "github-pages", "render"],
+		technologies: ["django", "python", "html", "css", "render"],
 		images: [
-			"Screenshot_1_zifqxd",
-			"Screenshot_2_wff8hd",
-			"Screenshot_3_laq7jf",
-			"Screenshot_4_efdfed",
-			"Screenshot_5_ualmmw",
+			"/projects/geek-zone.webp",
+			"/projects/geek-zone-buscador.webp",
+			"/projects/geek-zone-ficha.webp",
 		],
 		liveUrl: "https://geekzone-r616.onrender.com/",
 		featured: true,
 		date: "2025-07-05",
-		creatorId: "gino-ruben-giorgi",
-	},
-	{
-		id: "gino_minecraft",
-		technologies: ["three-js", "css", "vite", "github-pages"],
-		images: [
-			"2026-03-18-230006_hyprshot_dhhuvs",
-			"2026-03-18-230039_hyprshot_iydou9",
-			"2026-03-18-230203_hyprshot_eybnag",
-		],
-		liveUrl: "https://ginogiorgi.github.io/minecraft/",
-		featured: true,
-		date: "2025-12-22",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_training_camp_2025",
@@ -178,59 +153,81 @@ const projectsBase: ProjectBase[] = [
 		githubUrl: "https://github.com/ginogiorgi/Training_Camp_Argentina_2025",
 		featured: false,
 		date: "2025-07-19",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_landing_moderna",
-		technologies: ["nextjs", "css", "github-pages"],
+		technologies: ["react", "css", "github-pages"],
 		images: [
-			"2026-03-18-231705_hyprshot_as7sxy",
-			"2026-03-18-231718_hyprshot_y6pbcn",
-			"2026-03-18-231733_hyprshot_brgu4l",
+			"/projects/modern-landing.webp",
+			"/projects/modern-landing-articulos.webp",
 		],
 		liveUrl: "https://ginogiorgi.github.io/modern_ui_ux_reactjs/",
 		featured: false,
 		date: "2025-11-09",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_todo_list",
 		technologies: ["react", "css", "github-pages"],
-		images: ["2026-03-19-011738_hyprshot_yigpcl"],
+		images: ["/projects/todo-list.webp"],
 		liveUrl: "https://ginogiorgi.github.io/curso-react-intro/",
 		featured: false,
 		date: "2023-12-03",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_ecommerce_basico",
 		technologies: ["html", "css", "javascript", "github-pages"],
-		images: [
-			"2026-03-19-011738_hyprshot_amzzto",
-			"2026-03-19-012150_hyprshot_x4ksvz",
-		],
+		images: ["/projects/basic-store.webp"],
 		liveUrl: "https://ginogiorgi.github.io/cursoFrontendDeveloperJavascriptPractico/",
 		featured: false,
 		date: "2023-12-26",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_blog",
 		technologies: ["html", "css", "javascript", "github-pages"],
-		images: ["2026-03-19-012510_hyprshot_rdetkd"],
+		images: ["/projects/async-blog.webp"],
 		liveUrl: "https://ginogiorgi.github.io/asyncLanding/",
 		featured: false,
 		date: "2023-05-28",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
 	},
 	{
 		id: "gino_work_in_progress",
-		technologies: ["html", "css", "javascript", "github-pages"],
-		images: ["2026-03-19-012633_hyprshot_hpcnya"],
+		technologies: ["html", "css", "github-pages"],
+		images: ["/projects/work-in-progress.webp"],
 		liveUrl: "https://ginogiorgi.github.io/workInProgress/",
 		featured: false,
 		date: "2023-05-05",
-		creatorId: "gino-ruben-giorgi",
+		creatorId: "gino-giorgi",
+	},
+
+	// ── Proyectos personales — Juan ───────────────
+	{
+		id: "job_finder",
+		technologies: ["react", "typescript", "nodejs", "postgresql"],
+		images: ["/projects/job-finder.webp"],
+		featured: false,
+		date: "2025-08-01",
+		creatorId: "juan-manuel-garcia",
+	},
+	{
+		id: "task_api",
+		technologies: ["nodejs", "express", "postgresql", "docker"],
+		images: ["/projects/task-api.webp"],
+		featured: false,
+		date: "2025-05-01",
+		creatorId: "juan-manuel-garcia",
+	},
+	{
+		id: "auth_boilerplate",
+		technologies: ["nodejs", "typescript", "postgresql", "express"],
+		images: ["/projects/auth-boilerplate.webp"],
+		featured: false,
+		date: "2025-02-01",
+		creatorId: "juan-manuel-garcia",
 	},
 ];
 
@@ -257,16 +254,16 @@ const projectsI18n: Record<string, Record<Locale, ProjectTranslation>> = {
 		es: {
 			title: "CMS MedMind",
 			description:
-				"Panel de gestión a medida para el equipo de MedMind. Permite publicar y editar noticias del blog en español e inglés directamente desde una interfaz simple, sin tocar código. Entregado en una semana.",
+				"Panel de gestión a medida para el equipo de MedMind. Escriben la nota en español y en inglés, suben la foto, ven cómo va a quedar y la publican: aparece en el sitio al momento, sin tocar código. Pueden guardar borradores, publicar en un solo idioma y recuperar la clave por mail. Vive dentro del mismo sitio, así que no hay otro sistema que mantener.",
 			shortDescription:
-				"Panel de gestión con blog bilingüe para el equipo de MedMind. Entregado en una semana.",
+				"Panel propio para publicar novedades en dos idiomas, sin tocar código.",
 		},
 		en: {
 			title: "MedMind CMS",
 			description:
-				"Custom management panel for the MedMind team. Allows publishing and editing blog posts in Spanish and English directly from a simple interface, no coding required. Delivered in one week.",
+				"Custom management panel for the MedMind team. They write the article in Spanish and English, upload the photo, see how it will look and publish it: it appears on the site right away, no coding required. They can save drafts, publish in a single language and recover their password by email. It lives inside the same site, so there is no other system to maintain.",
 			shortDescription:
-				"Bilingual blog management panel for the MedMind team. Delivered in one week.",
+				"Their own panel to publish news in two languages, no coding required.",
 		},
 	},
 	pyrux_portfolio: {
@@ -349,6 +346,38 @@ const projectsI18n: Record<string, Record<Locale, ProjectTranslation>> = {
 				"Complete authentication boilerplate with JWT and refresh tokens.",
 		},
 	},
+	gino_tanda: {
+		es: {
+			title: "Tanda",
+			description:
+				"Trivia de fútbol en tiempo real: cada penal se define con una pregunta, y el que responde mejor y más rápido lo mete. Se juega desde el navegador, sin instalar nada: un Mundial de 48 selecciones, un torneo del fútbol argentino, salas con amigos o un mano a mano por el ranking. El servidor lleva el reloj, valida cada respuesta y decide el resultado; la cancha, los jugadores y el tiro están hechos en 3D. Más de 50 jugadores y más de 240 pruebas automáticas.",
+			shortDescription:
+				"Trivia de fútbol multijugador en 3D: el que responde mejor y más rápido mete el penal.",
+		},
+		en: {
+			title: "Tanda",
+			description:
+				"Real-time football trivia: every penalty is decided by a question, and the best and fastest answer scores it. It runs in the browser with nothing to install: a World Cup with 48 teams, an Argentine league tournament, rooms with friends or ranked one-on-one matches. The server keeps the clock, checks every answer and decides the result; the pitch, the players and the shot are all in 3D. Over 50 players and over 240 automated tests.",
+			shortDescription:
+				"Multiplayer 3D football trivia: the best and fastest answer scores the penalty.",
+		},
+	},
+	gino_asistente: {
+		es: {
+			title: "Asistente personal con IA",
+			description:
+				"Un asistente con inteligencia artificial que trabaja solo, todos los días, y se maneja por Telegram con texto o audios. A las 8 manda el plan del día; revisa tres casillas de mail, borra el phishing y avisa únicamente lo que importa; mueve turnos que se superponen y recuerda lo pendiente. Lo mejor es cómo aprende: cuando se lo corrige, busca qué parte del sistema causó el error, la cambia y agrega una prueba para que no vuelva a pasar. La misma idea sirve para un negocio: responder consultas, ordenar pedidos o avisar lo urgente.",
+			shortDescription:
+				"Organiza la agenda, ordena el mail y avisa por Telegram solo lo importante.",
+		},
+		en: {
+			title: "Personal AI Assistant",
+			description:
+				"An AI assistant that works on its own, every day, and is run from Telegram by text or voice. At 8 am it sends the plan for the day; it checks three inboxes, deletes phishing and passes on only what matters; it moves appointments that overlap and remembers what is pending. The best part is how it learns: when corrected, it finds which part of the system caused the mistake, changes it and adds a test so it does not happen again. The same idea works for a business: answering questions, sorting orders or flagging what is urgent.",
+			shortDescription:
+				"Organizes the calendar, sorts the email and only sends what matters on Telegram.",
+		},
+	},
 	gino_ecommerce_funcional: {
 		es: {
 			title: "Ecommerce Funcional",
@@ -379,22 +408,6 @@ const projectsI18n: Record<string, Record<Locale, ProjectTranslation>> = {
 				"Web platform built in Python with an authentication system, user profiles, and a complete admin panel. Includes content management via CRUD, advanced search, rankings, and a news section, with a modern and responsive interface. Project focused on scalability and data organization, integrating multiple modules and a smooth user experience.",
 			shortDescription:
 				"Anime web platform with auth, CRUD, rankings, and admin panel.",
-		},
-	},
-	gino_minecraft: {
-		es: {
-			title: "Minecraft en el Navegador",
-			description:
-				"Aplicación 3D desarrollada en el navegador que recrea un entorno tipo Minecraft, con exploración libre, físicas básicas y construcción por bloques. Incluye renderizado en tiempo real, control de cámara y optimización de texturas para una experiencia fluida. Proyecto enfocado en gráficos interactivos, lógica de juego y rendimiento en entornos web.",
-			shortDescription:
-				"Entorno 3D tipo Minecraft en el navegador con física, bloques y renderizado en tiempo real.",
-		},
-		en: {
-			title: "Browser Minecraft",
-			description:
-				"3D application built for the browser that recreates a Minecraft-like environment, with free exploration, basic physics, and block construction. Includes real-time rendering, camera control, and texture optimization for a smooth experience. Project focused on interactive graphics, game logic, and performance in web environments.",
-			shortDescription:
-				"Minecraft-style 3D environment in the browser with physics, blocks, and real-time rendering.",
 		},
 	},
 	gino_training_camp_2025: {
