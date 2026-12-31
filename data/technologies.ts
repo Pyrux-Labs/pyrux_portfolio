@@ -48,7 +48,7 @@ export const technologies: Technology[] = [
 	{ id: "next-intl",        name: "next-intl",        icon: "TbLanguage",            category: "frontend", featured: false },
 	{ id: "pwa",              name: "PWA",              icon: "SiPwa",                 category: "frontend", featured: false },
 	{ id: "html",             name: "HTML5",            icon: "SiHtml5",               category: "frontend", featured: false },
-	{ id: "css",              name: "CSS3",             icon: "SiCss3",                category: "frontend", featured: false },
+	{ id: "css",              name: "CSS3",             icon: "SiCss",                category: "frontend", featured: false },
 	{ id: "vite",             name: "Vite",             icon: "SiVite",                category: "frontend", featured: false },
 	{ id: "cloudinary",       name: "Cloudinary",       icon: "SiCloudinary",          category: "other",    featured: false },
 	{ id: "sqlite",           name: "SQLite",           icon: "SiSqlite",              category: "database", featured: false },

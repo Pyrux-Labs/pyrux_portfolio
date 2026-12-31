@@ -3,7 +3,7 @@ Landing+portfolio of Pyrux (2-person studio: Gino+Juan): projects, clients, tech
 Prod https://www.pyrux.com.ar · repo github.com/Pyrux-Labs/pyrux_portfolio · visits: Vercel Web Analytics (script in app/layout.tsx, no cookies)
 
 ## Cmds
-`npm run dev` (Turbopack) · `npm run build` → out/ (static export; main validation, no tests) · `npm run lint`
+`npm run dev` (Turbopack) · `npm run build` → out/ (static export; main validation) · `npm run lint` · pages: `npx playwright test` after a build, `SITE=https://…` runs it on a deployed site
 
 ## Stack
 Next.js 16 App Router `output:'export'` · React 19 + React Compiler · TS5 strict · Tailwind v4 · Framer Motion · next-intl (`es` default, `en`) · Lucide + React Icons · Sonner · Manrope · Vercel static · Cloudinary (`dj95v7mro`) via `lib/cloudinary.ts`
